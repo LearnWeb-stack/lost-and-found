@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Lost & Found - With Photo Storage</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e85a2a;
+            --secondary: #004e89;
+            --bg-light: #fef9f6;
+            --bg-white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+        }
+
+        nav {
+            background: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Fraunces', serif;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1));
+            border-radius: 24px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Fraunces', serif;
+        }
+
+        .stat-label {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+        }
+
+        .form-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .file-upload.has-file {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .file-preview {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .file-preview img {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 12px;
+            border: 3px solid var(--success);
+            box-shadow: var(--shadow);
+        }
+
+        .file-info {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-gray);
+        }
+
+        .remove-photo {
+            margin-top: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .item-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(0, 78, 137, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .item-content {
+            padding: 1.5rem;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .item-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.25rem;
+            border: 2px solid var(--border);
+            background: var(--bg-white);
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            border: none;
+            background: none;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .admin-section {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .admin-table tr:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-gray);
+            line-height: 1;
+        }
+
+        .modal-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            background: var(--bg-light);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-gray);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-claimed {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🔍</div>
+                School Lost & Found
+            </div>
+            <ul class="nav-links">
+                <li><a class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a class="nav-link" onclick="showPage('browse')">Browse Items</a></li>
+                <li><a class="nav-link" onclick="showPage('report')">Report Found</a></li>
+                <li><a class="nav-link" onclick="showPage('claim')">Claim Item</a></li>
+                <li><a class="nav-link" onclick="showPage('admin')">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <h1>Lost Something? We're Here to Help! 🔍</h1>
+                <p>Your school's central hub for reuniting lost items with their owners. Photos help items get returned faster!</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="showPage('browse')">Browse Lost Items</button>
+                    <button class="btn btn-secondary" onclick="showPage('report')">Report Found Item</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-items">0</div>
+                    <div class="stat-label">Total Items Found</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="items-returned">0</div>
+                    <div class="stat-label">Successfully Returned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="active-items">0</div>
+                    <div class="stat-label">Currently Available</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse Page -->
+    <div id="browse" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 2rem;">Browse Found Items</h1>
+            
+            <div class="search-bar">
+                <input type="text" id="search" class="search-input" placeholder="Search for your item...">
+                <button class="btn btn-primary" onclick="loadItems()">Search</button>
+                <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">All Items</button>
+                <button class="filter-btn" onclick="filterCategory('Electronics', this)">Electronics</button>
+                <button class="filter-btn" onclick="filterCategory('Clothing', this)">Clothing</button>
+                <button class="filter-btn" onclick="filterCategory('Books', this)">Books</button>
+                <button class="filter-btn" onclick="filterCategory('Accessories', this)">Accessories</button>
+                <button class="filter-btn" onclick="filterCategory('Other', this)">Other</button>
+            </div>
+
+            <div id="items-list" class="items-grid"></div>
+            
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">📦</div>
+                <h3>No items found</h3>
+                <p>Try adjusting your search or filters</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Page -->
+    <div id="report" class="page">
+        <div class="container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Report a Found Item</h2>
+                    <p>📸 Adding a photo increases return rate by 80%!</p>
+                </div>
+
+                <div id="report-alert"></div>
+
+                <form onsubmit="submitReport(event)">
+                    <div class="form-group">
+                        <label>Item Name *</label>
+                        <input type="text" id="item-name" required placeholder="e.g., Blue Water Bottle">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="item-category" required>
+                            <option value="">Select a category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Books">Books</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Sports Equipment">Sports Equipment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="item-description" required placeholder="Provide detailed description..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location Found *</label>
+                        <input type="text" id="item-location" required placeholder="e.g., Library 2nd Floor">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date Found *</label>
+                        <input type="date" id="item-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" id="finder-name" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Email *</label>
+                        <input type="email" id="finder-email" required placeholder="your.email@school.edu">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Photo (Highly Recommended) *</label>
+                        <div id="file-upload-area" class="file-upload" onclick="document.getElementById('photo').click()">
+                            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📷</div>
+                            <p style="font-weight: 600;">Click to upload photo</p>
+                            <small style="color: var(--text-gray);">JPG, PNG, GIF up to 10MB</small>
+                            <input type="file" id="photo" accept="image/*" style="display:none" onchange="previewPhoto()">
+                        </div>
+                        <div id="photo-preview" class="file-preview"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Found Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Page -->
+    <div id="claim" class="page">
+        <div class="container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Claim an Item</h2>
+                    <p>Submit a claim request to recover your lost item</p>
+                </div>
+
+                <div id="claim-alert"></div>
+
+                <form onsubmit="submitClaim(event)">
+                    <div class="form-group">
+                        <label>Select Item You're Claiming *</label>
+                        <select id="claim-item" required onchange="showSelectedItemPreview(this.value)"></select>
+                    </div>
+
+                    <!-- Item Preview Section -->
+                    <div id="selected-item-preview" style="display: none; padding: 1.5rem; background: var(--bg-light); border-radius: 12px; margin-bottom: 1.5rem; border: 2px solid var(--border);">
+                        <!-- Preview content will be inserted here -->
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" id="claimer-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Email *</label>
+                        <input type="email" id="claimer-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student/Staff ID *</label>
+                        <input type="text" id="claimer-id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prove Ownership *</label>
+                        <textarea id="ownership-proof" required placeholder="Describe specific details that prove this item is yours"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Claim Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Page -->
+    <div id="admin" class="page">
+        <div class="container">
+            <div id="admin-login" class="form-card" style="max-width: 400px;">
+                <div class="form-header">
+                    <h2>Admin Login</h2>
+                </div>
+                <form onsubmit="adminLogin(event)">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="admin-user" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="admin-pass" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                <p style="margin-top: 1rem; text-align: center; color: var(--text-gray); font-size: 0.875rem;">
+                    Demo: admin / admin123
+                </p>
+            </div>
+
+            <div id="admin-panel" style="display: none;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                    <h2>Admin Dashboard</h2>
+                    <button class="btn btn-secondary" onclick="adminLogout()">Logout</button>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('pending-items', this)">Pending Items</button>
+                    <button class="admin-tab" onclick="switchAdminTab('pending-claims', this)">Pending Claims</button>
+                    <button class="admin-tab" onclick="switchAdminTab('export', this)">Export Data</button>
+                </div>
+
+                <div id="pending-items-tab" class="admin-tab-content">
+                    <div class="admin-section">
+                        <h3 style="margin-bottom: 1rem;">Pending Items</h3>
+                        <div class="admin-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Category</th>
+                                        <th>Location</th>
+                                        <th>Photo</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pending-items-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pending-claims-tab" class="admin-tab-content" style="display: none;">
+                    <div class="admin-section">
+                        <h3 style="margin-bottom: 1rem;">Pending Claims</h3>
+                        <div class="admin-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Claimer</th>
+                                        <th>Item</th>
+                                        <th>Email</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pending-claims-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="export-tab" class="admin-tab-content" style="display: none;">
+                    <div class="admin-section">
+                        <h3 style="margin-bottom: 1rem;">📊 Export & Backup</h3>
+                        <p style="margin-bottom: 2rem; color: var(--text-gray);">Download all data including photos for backup purposes</p>
+                        
+                        <button class="btn btn-primary" onclick="exportAllData()" style="margin-right: 1rem;">
+                            📥 Download All Data (JSON)
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportPhotosZip()">
+                            🖼️ Export Photos Info
+                        </button>
+                        
+                        <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-light); border-radius: 12px;">
+                            <h4 style="margin-bottom: 1rem;">💾 Storage Information</h4>
+                            <p id="storage-info">Calculating...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 School Lost & Found System</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem;">Photos stored securely in your browser</p>
+    </footer>
+
+    <script>
+        // ==================== PHOTO STORAGE SYSTEM ====================
+        // Using IndexedDB for better photo storage (larger capacity than localStorage)
+        
+        let db;
+        let currentCategory = 'all';
+
+        // Initialize IndexedDB for photo storage
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('LostFoundDB', 1);
+                
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains('photos')) {
+                        db.createObjectStore('photos', { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        // Save photo to IndexedDB
+        function savePhoto(id, photoData) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['photos'], 'readwrite');
+                const store = transaction.objectStore('photos');
+                const request = store.put({ id: id, data: photoData });
+                
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // Get photo from IndexedDB
+        function getPhoto(id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['photos'], 'readonly');
+                const store = transaction.objectStore('photos');
+                const request = store.get(id);
+                
+                request.onsuccess = () => resolve(request.result ? request.result.data : null);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // Delete photo from IndexedDB
+        function deletePhoto(id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['photos'], 'readwrite');
+                const store = transaction.objectStore('photos');
+                const request = store.delete(id);
+                
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // ==================== DATABASE FUNCTIONS ====================
+        
+        function getData(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function getItems() {
+            return getData('items') || [];
+        }
+
+        function getClaims() {
+            return getData('claims') || [];
+        }
+
+        function getStats() {
+            return getData('stats') || { total: 0, returned: 0 };
+        }
+
+        async function addItem(item) {
+            const items = getItems();
+            item.id = Date.now();
+            item.status = 'pending';
+            item.dateAdded = new Date().toISOString();
+            item.hasPhoto = !!item.photoData;
+            
+            // Store photo separately in IndexedDB if exists
+            if (item.photoData) {
+                await savePhoto(item.id, item.photoData);
+                delete item.photoData; // Remove from main data to save space
+            }
+            
+            items.push(item);
+            saveData('items', items);
+            
+            const stats = getStats();
+            stats.total++;
+            saveData('stats', stats);
+        }
+
+        function updateItem(id, updates) {
+            const items = getItems();
+            const index = items.findIndex(item => item.id === id);
+            if (index !== -1) {
+                items[index] = { ...items[index], ...updates };
+                saveData('items', items);
+            }
+        }
+
+        async function deleteItem(id) {
+            const items = getItems().filter(item => item.id !== id);
+            saveData('items', items);
+            await deletePhoto(id);
+        }
+
+        function addClaim(claim) {
+            const claims = getClaims();
+            claim.id = Date.now();
+            claim.status = 'pending';
+            claim.dateSubmitted = new Date().toISOString();
+            claims.push(claim);
+            saveData('claims', claims);
+        }
+
+        function approveClaim(claimId) {
+            const claims = getClaims();
+            const claim = claims.find(c => c.id === claimId);
+            if (claim) {
+                updateItem(claim.itemId, { status: 'claimed' });
+                const updatedClaims = claims.filter(c => c.id !== claimId);
+                saveData('claims', updatedClaims);
+                
+                const stats = getStats();
+                stats.returned++;
+                saveData('stats', stats);
+            }
+        }
+
+        function rejectClaim(claimId) {
+            const claims = getClaims().filter(c => c.id !== claimId);
+            saveData('claims', claims);
+        }
+
+        // ==================== NAVIGATION ====================
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (page === 'browse') loadItems();
+            if (page === 'claim') loadClaimSelect();
+            if (page === 'admin') checkAdminStatus();
+            if (page === 'home') updateStats();
+            
+            window.scrollTo(0, 0);
+        }
+
+        // ==================== HOME PAGE ====================
+
+        function updateStats() {
+            const stats = getStats();
+            const items = getItems();
+            const active = items.filter(item => item.status === 'approved').length;
+            
+            document.getElementById('total-items').textContent = stats.total;
+            document.getElementById('items-returned').textContent = stats.returned;
+            document.getElementById('active-items').textContent = active;
+        }
+
+        // ==================== REPORT PAGE ====================
+
+        let currentPhotoData = null;
+
+        function previewPhoto() {
+            const file = document.getElementById('photo').files[0];
+            if (file) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('File too large! Please choose a photo under 10MB.');
+                    document.getElementById('photo').value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentPhotoData = e.target.result;
+                    const preview = document.getElementById('photo-preview');
+                    const fileSize = (file.size / 1024).toFixed(1);
+                    
+                    preview.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <div class="file-info">
+                            📸 ${file.name} (${fileSize} KB)
+                        </div>
+                        <button type="button" class="remove-photo" onclick="removePhoto()">
+                            🗑️ Remove Photo
+                        </button>
+                    `;
+                    
+                    document.getElementById('file-upload-area').classList.add('has-file');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removePhoto() {
+            currentPhotoData = null;
+            document.getElementById('photo').value = '';
+            document.getElementById('photo-preview').innerHTML = '';
+            document.getElementById('file-upload-area').classList.remove('has-file');
+        }
+
+        async function submitReport(event) {
+            event.preventDefault();
+            
+            const item = {
+                name: document.getElementById('item-name').value,
+                category: document.getElementById('item-category').value,
+                description: document.getElementById('item-description').value,
+                location: document.getElementById('item-location').value,
+                date: document.getElementById('item-date').value,
+                finderName: document.getElementById('finder-name').value,
+                finderEmail: document.getElementById('finder-email').value,
+                photoData: currentPhotoData
+            };
+            
+            await addItem(item);
+            
+            showAlert('report-alert', 'success', 
+                '✅ Item reported successfully! Your submission is pending admin approval.');
+            event.target.reset();
+            removePhoto();
+            document.getElementById('item-date').valueAsDate = new Date();
+        }
+
+        // ==================== BROWSE PAGE ====================
+
+        async function loadItems() {
+            const items = getItems();
+            const search = document.getElementById('search').value.toLowerCase();
+            
+            let filtered = items.filter(item => item.status === 'approved');
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(item => item.category === currentCategory);
+            }
+            
+            if (search) {
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(search) ||
+                    item.description.toLowerCase().includes(search) ||
+                    item.location.toLowerCase().includes(search)
+                );
+            }
+            
+            const container = document.getElementById('items-list');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Load items with photos
+            const itemsHTML = await Promise.all(filtered.map(async (item) => {
+                let imageHTML;
+                if (item.hasPhoto) {
+                    const photoData = await getPhoto(item.id);
+                    imageHTML = photoData ? 
+                        `<img src="${photoData}" alt="${item.name}" class="item-image">` :
+                        `<div class="item-image">📦</div>`;
+                } else {
+                    imageHTML = `<div class="item-image">📦</div>`;
+                }
+                
+                return `
+                    <div class="item-card" onclick="showItemDetail(${item.id})">
+                        ${imageHTML}
+                        <div class="item-content">
+                            <h3 class="item-title">${item.name}</h3>
+                            <span class="item-category">${item.category}</span>
+                            <p style="color: var(--text-gray); margin: 0.5rem 0;">${item.description.substring(0, 100)}...</p>
+                            <p style="font-size: 0.875rem; color: var(--text-gray); margin-top: 1rem;">
+                                📍 ${item.location}<br>
+                                📅 ${new Date(item.date).toLocaleDateString()}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }));
+            
+            container.innerHTML = itemsHTML.join('');
+        }
+
+        function filterCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadItems();
+        }
+
+        function clearSearch() {
+            document.getElementById('search').value = '';
+            loadItems();
+        }
+
+        async function showItemDetail(id) {
+            const item = getItems().find(i => i.id === id);
+            if (!item) return;
+            
+            document.getElementById('modal-title').textContent = item.name;
+            
+            let imageHTML = '';
+            if (item.hasPhoto) {
+                const photoData = await getPhoto(item.id);
+                if (photoData) {
+                    imageHTML = `
+                        <img src="${photoData}" class="modal-image" alt="${item.name}">
+                        <button class="download-btn" onclick="downloadPhoto(${item.id}, '${item.name}')">
+                            📥 Download Photo
+                        </button>
+                    `;
+                }
+            }
+            
+            document.getElementById('modal-body').innerHTML = `
+                ${imageHTML}
+                <div style="line-height: 1.8; margin-top: 1rem;">
+                    <p><strong>📂 Category:</strong> ${item.category}</p>
+                    <p><strong>📝 Description:</strong> ${item.description}</p>
+                    <p><strong>📍 Location Found:</strong> ${item.location}</p>
+                    <p><strong>📅 Date Found:</strong> ${new Date(item.date).toLocaleDateString()}</p>
+                    <p><strong>👤 Reported by:</strong> ${item.finderName}</p>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" 
+                    onclick="closeModal(); showPage('claim')">Claim This Item</button>
+            `;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        async function downloadPhoto(itemId, itemName) {
+            const photoData = await getPhoto(itemId);
+            if (photoData) {
+                const link = document.createElement('a');
+                link.href = photoData;
+                link.download = `${itemName.replace(/\s+/g, '_')}_${itemId}.jpg`;
+                link.click();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // ==================== CLAIM PAGE ====================
+
+        function loadClaimSelect() {
+            const items = getItems().filter(item => item.status === 'approved');
+            const select = document.getElementById('claim-item');
+            
+            select.innerHTML = '<option value="">Choose the item you\'re claiming...</option>' +
+                items.map(item => {
+                    const photoIcon = item.hasPhoto ? '📸' : '📦';
+                    return `<option value="${item.id}">${photoIcon} ${item.name} - ${item.category} (${new Date(item.date).toLocaleDateString()})</option>`;
+                }).join('');
+        }
+
+        async function showSelectedItemPreview(itemId) {
+            const previewDiv = document.getElementById('selected-item-preview');
+            
+            if (!itemId) {
+                previewDiv.style.display = 'none';
+                return;
+            }
+            
+            const item = getItems().find(i => i.id == itemId);
+            if (!item) return;
+            
+            let imageHTML = '';
+            if (item.hasPhoto) {
+                const photoData = await getPhoto(item.id);
+                if (photoData) {
+                    imageHTML = `
+                        <div style="text-align: center; margin-bottom: 1rem;">
+                            <img src="${photoData}" alt="${item.name}" 
+                                style="max-width: 100%; max-height: 300px; border-radius: 12px; box-shadow: var(--shadow);">
+                        </div>
+                    `;
+                }
+            } else {
+                imageHTML = `
+                    <div style="text-align: center; margin-bottom: 1rem; padding: 3rem; background: var(--bg-light); border-radius: 12px;">
+                        <div style="font-size: 4rem;">📦</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">No photo available</p>
+                    </div>
+                `;
+            }
+            
+            previewDiv.innerHTML = `
+                <h4 style="margin-bottom: 1rem; color: var(--secondary);">📋 Item Details</h4>
+                ${imageHTML}
+                <div style="line-height: 1.8;">
+                    <p><strong>Item Name:</strong> ${item.name}</p>
+                    <p><strong>Category:</strong> ${item.category}</p>
+                    <p><strong>Description:</strong> ${item.description}</p>
+                    <p><strong>Location Found:</strong> ${item.location}</p>
+                    <p><strong>Date Found:</strong> ${new Date(item.date).toLocaleDateString()}</p>
+                    <p><strong>Reported by:</strong> ${item.finderName}</p>
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 107, 53, 0.1); border-radius: 8px; border-left: 4px solid var(--primary);">
+                    <strong>⚠️ Is this your item?</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-gray);">
+                        Make sure this matches your lost item before submitting a claim. Provide specific details to prove ownership.
+                    </p>
+                </div>
+            `;
+            previewDiv.style.display = 'block';
+        }
+
+        function submitClaim(event) {
+            event.preventDefault();
+            
+            const itemId = parseInt(document.getElementById('claim-item').value);
+            const item = getItems().find(i => i.id === itemId);
+            
+            const claim = {
+                itemId: itemId,
+                itemName: item.name,
+                claimerName: document.getElementById('claimer-name').value,
+                claimerEmail: document.getElementById('claimer-email').value,
+                claimerId: document.getElementById('claimer-id').value,
+                ownershipProof: document.getElementById('ownership-proof').value
+            };
+            
+            addClaim(claim);
+            
+            showAlert('claim-alert', 'success', 
+                '✅ Claim submitted successfully! An administrator will review your request.');
+            event.target.reset();
+        }
+
+        // ==================== ADMIN PAGE ====================
+
+        function adminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('admin-user').value;
+            const password = document.getElementById('admin-pass').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                localStorage.setItem('adminLoggedIn', 'true');
+                showAdminPanel();
+            } else {
+                alert('❌ Invalid credentials');
+            }
+        }
+
+        function checkAdminStatus() {
+            if (localStorage.getItem('adminLoggedIn') === 'true') {
+                showAdminPanel();
+            } else {
+                document.getElementById('admin-login').style.display = 'block';
+                document.getElementById('admin-panel').style.display = 'none';
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('admin-login').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'block';
+            loadAdminData();
+            updateStorageInfo();
+        }
+
+        function adminLogout() {
+            localStorage.removeItem('adminLoggedIn');
+            document.getElementById('admin-login').style.display = 'block';
+            document.getElementById('admin-panel').style.display = 'none';
+        }
+
+        function switchAdminTab(tabName, btn) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            
+            document.querySelectorAll('.admin-tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            document.getElementById(`${tabName}-tab`).style.display = 'block';
+            
+            if (tabName === 'export') {
+                updateStorageInfo();
+            }
+        }
+
+        async function loadAdminData() {
+            const items = getItems();
+            const claims = getClaims();
+            
+            const pendingItems = items.filter(item => item.status === 'pending');
+            const pendingItemsHTML = await Promise.all(pendingItems.map(async (item) => {
+                const hasPhoto = item.hasPhoto ? '✅ Yes' : '❌ No';
+                return `
+                    <tr>
+                        <td><strong>${item.name}</strong></td>
+                        <td>${item.category}</td>
+                        <td>${item.location}</td>
+                        <td>${hasPhoto}</td>
+                        <td>
+                            <button class="btn btn-primary btn-small" onclick="approveItem(${item.id})">Approve</button>
+                            <button class="btn btn-danger btn-small" onclick="rejectItem(${item.id})">Reject</button>
+                        </td>
+                    </tr>
+                `;
+            }));
+            
+            document.getElementById('pending-items-tbody').innerHTML = pendingItemsHTML.length ? 
+                pendingItemsHTML.join('') : 
+                '<tr><td colspan="5" style="text-align: center; padding: 2rem;">No pending items</td></tr>';
+            
+            const pendingClaims = claims.filter(c => c.status === 'pending');
+            
+            const claimsHTML = await Promise.all(pendingClaims.map(async (claim) => {
+                const item = items.find(i => i.id === claim.itemId);
+                let photoPreview = '❌';
+                
+                if (item && item.hasPhoto) {
+                    const photoData = await getPhoto(item.id);
+                    if (photoData) {
+                        photoPreview = `<img src="${photoData}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; cursor: pointer;" onclick="showItemDetail(${item.id})" title="Click to view full size">`;
+                    }
+                }
+                
+                return `
+                    <tr>
+                        <td><strong>${claim.claimerName}</strong><br><small>${claim.claimerId}</small></td>
+                        <td>
+                            <strong>${claim.itemName}</strong><br>
+                            <small style="color: var(--text-gray);">Photo: ${photoPreview}</small>
+                        </td>
+                        <td>${claim.claimerEmail}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-small" onclick="viewClaimDetails(${claim.id})">View Details</button>
+                            <button class="btn btn-primary btn-small" onclick="approveClaimBtn(${claim.id})">Approve</button>
+                            <button class="btn btn-danger btn-small" onclick="rejectClaimBtn(${claim.id})">Reject</button>
+                        </td>
+                    </tr>
+                `;
+            }));
+            
+            document.getElementById('pending-claims-tbody').innerHTML = claimsHTML.length ?
+                claimsHTML.join('') :
+                '<tr><td colspan="4" style="text-align: center; padding: 2rem;">No pending claims</td></tr>';
+        }
+
+        async function viewClaimDetails(claimId) {
+            const claim = getClaims().find(c => c.id === claimId);
+            if (!claim) return;
+            
+            const item = getItems().find(i => i.id === claim.itemId);
+            let photoInfo = 'No photo available';
+            
+            if (item && item.hasPhoto) {
+                photoInfo = 'Photo available - Click item in table to view';
+            }
+            
+            alert(`Claim Details:\n\n` +
+                `Claimer: ${claim.claimerName}\n` +
+                `Item: ${claim.itemName}\n` +
+                `ID Number: ${claim.claimerId}\n` +
+                `Email: ${claim.claimerEmail}\n\n` +
+                `Item Photo: ${photoInfo}\n\n` +
+                `Ownership Proof:\n${claim.ownershipProof}`
+            );
+        }
+
+        function approveItem(id) {
+            if (confirm('Approve this item?')) {
+                updateItem(id, { status: 'approved' });
+                loadAdminData();
+                loadItems();
+            }
+        }
+
+        async function rejectItem(id) {
+            if (confirm('Delete this item permanently?')) {
+                await deleteItem(id);
+                loadAdminData();
+            }
+        }
+
+        function approveClaimBtn(id) {
+            if (confirm('Approve this claim?')) {
+                approveClaim(id);
+                loadAdminData();
+                alert('✅ Claim approved!');
+            }
+        }
+
+        function rejectClaimBtn(id) {
+            if (confirm('Reject this claim?')) {
+                rejectClaim(id);
+                loadAdminData();
+            }
+        }
+
+        // ==================== EXPORT FUNCTIONS ====================
+
+        async function exportAllData() {
+            const items = getItems();
+            const claims = getClaims();
+            const stats = getStats();
+            
+            // Get all photos
+            const itemsWithPhotos = await Promise.all(items.map(async (item) => {
+                if (item.hasPhoto) {
+                    item.photoData = await getPhoto(item.id);
+                }
+                return item;
+            }));
+            
+            const exportData = {
+                items: itemsWithPhotos,
+                claims: claims,
+                stats: stats,
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `lost-found-backup-${Date.now()}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Data exported successfully!');
+        }
+
+        function exportPhotosZip() {
+            const items = getItems().filter(item => item.hasPhoto);
+            alert(`Found ${items.length} items with photos.\n\nNote: To download all photos, use the "Download All Data" button which includes photos in base64 format.`);
+        }
+
+        async function updateStorageInfo() {
+            const items = getItems();
+            const itemsWithPhotos = items.filter(item => item.hasPhoto).length;
+            const localStorageSize = new Blob([JSON.stringify(localStorage)]).size;
+            
+            // Estimate IndexedDB size
+            if (navigator.storage && navigator.storage.estimate) {
+                const estimate = await navigator.storage.estimate();
+                const usage = (estimate.usage / 1024 / 1024).toFixed(2);
+                const quota = (estimate.quota / 1024 / 1024).toFixed(2);
+                
+                document.getElementById('storage-info').innerHTML = `
+                    <p>📦 Total Items: ${items.length}</p>
+                    <p>🖼️ Items with Photos: ${itemsWithPhotos}</p>
+                    <p>💾 Storage Used: ${usage} MB / ${quota} MB</p>
+                    <p>📊 LocalStorage: ${(localStorageSize / 1024).toFixed(2)} KB</p>
+                `;
+            } else {
+                document.getElementById('storage-info').innerHTML = `
+                    <p>📦 Total Items: ${items.length}</p>
+                    <p>🖼️ Items with Photos: ${itemsWithPhotos}</p>
+                    <p>💾 LocalStorage: ${(localStorageSize / 1024).toFixed(2)} KB</p>
+                `;
+            }
+        }
+
+        // ==================== UTILITIES ====================
+
+        function showAlert(containerId, type, message) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => { container.innerHTML = ''; }, 5000);
+        }
+
+        // ==================== INITIALIZATION ====================
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initDB();
+            updateStats();
+            document.getElementById('item-date').valueAsDate = new Date();
+        });
+    </script>
+</body>
+</html>
